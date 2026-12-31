@@ -1,0 +1,104 @@
+/* ==========================================================================
+   JUSTE NOUS — Page « Toutes nos photos »
+   ========================================================================== */
+.page-all-photos {
+  min-height: 100svh;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(94, 32, 54, 0.35), transparent 70%), var(--bg-primary);
+}
+
+.photos-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem 0;
+  background: rgba(38, 18, 28, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gold-faint);
+}
+.photos-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.photos-back { min-height: 40px; padding: 0.55rem 1rem; font-size: 0.68rem; }
+
+.photos-main { padding: clamp(3.5rem, 7vw, 6rem) 0 4rem; }
+.photos-main .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+.all-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.15rem;
+}
+.all-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: rgba(38, 18, 28, 0.65);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  transition: transform 0.55s var(--ease-cinematic), border-color 0.4s, box-shadow 0.5s;
+}
+.all-photo:hover, .all-photo:focus-visible {
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(214, 183, 122, 0.55);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+.all-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.06);
+  transition: transform 0.7s var(--ease-cinematic);
+}
+.all-photo:hover img { transform: scale(1.05); }
+.all-photo__index {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.55rem;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  background: rgba(38, 18, 28, 0.72);
+  border: 1px solid var(--gold-faint);
+  pointer-events: none;
+}
+
+.lightbox__image { max-height: 74svh; }
+.lightbox__name {
+  font-size: 0.62rem;
+  color: var(--cream-faint);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-all-photos > .site-footer {
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+}
+.photos-back-bottom {
+  margin-top: 0.6rem;
+  min-height: 40px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 560px) {
+  .all-photos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .photos-back span { display: none; }
+  .photos-back { padding: 0.55rem 0.75rem; }
+  .lightbox__image { max-height: 62svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .all-photo, .all-photo img { transition: none; }
+  .all-photo:hover, .all-photo:focus-visible, .all-photo:hover img { transform: none; }
+}

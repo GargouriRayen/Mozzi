@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#26121C">
+  <meta name="description" content="Riri w Aichouchtou — une petite surprise pleine d'amour, de souvenirs et de douceur pour Aichouchti.">
+  <title>Riri w Aichouchtou</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!--
+    Polices Google Fonts (Cormorant Garamond, DM Sans, Caveat) bundlées localement
+    dans assets/fonts/ pour un fonctionnement hors connexion.
+    Pour utiliser le CDN Google Fonts à la place, décommente la ligne ci-dessous :
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap">
+  -->
+  <link rel="preload" href="assets/fonts/cormorant-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/caveat-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <!-- Ambiance cinématographique -->
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="ambient-light ambient-light--rose" aria-hidden="true"></div>
+  <div class="ambient-light ambient-light--gold" aria-hidden="true"></div>
+  <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- En-tête & navigation discrète -->
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#intro" aria-label="Riri w Aichouchtou, retour au début">
+      <span class="brand__mark" aria-hidden="true">✦</span>
+      <span class="brand__text" data-bind="config.projectTitle"></span>
+    </a>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Navigation entre les chapitres"></nav>
+    <div class="mobile-progress" aria-hidden="true">
+      <span class="mobile-progress__bar" id="mobile-progress-bar"></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================================== -->
+    <!-- SECTION 01 — L'INTRODUCTION / LA SURPRISE                             -->
+    <!-- ===================================================================== -->
+    <section id="intro" class="section section--intro" data-section="intro" data-title="La surprise" aria-labelledby="intro-heading">
+      <div class="intro-layout">
+        <p class="eyebrow reveal" data-reveal id="intro-eyebrow"></p>
+        <h1 class="intro-title reveal" data-reveal id="intro-heading"></h1>
+        <p class="intro-subtitle reveal" data-reveal id="intro-subtitle"></p>
+
+        <div class="envelope-stage reveal" data-reveal>
+          <div class="envelope-glow" aria-hidden="true"></div>
+          <button class="intro-envelope" id="intro-envelope" type="button" aria-label="Ouvrir l'enveloppe surprise">
+            <span class="intro-envelope__letter" aria-hidden="true">
+              <span class="intro-envelope__letter-label"></span>
+              <span class="intro-envelope__letter-heart">♥</span>
+            </span>
+            <span class="intro-envelope__body" aria-hidden="true"></span>
+            <span class="intro-envelope__flap" aria-hidden="true"></span>
+            <span class="intro-envelope__seal" aria-hidden="true">JN</span>
+            <span class="intro-envelope__sparkles" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <button class="btn btn--gold reveal" data-reveal id="intro-cta" type="button">
+          <span class="btn__label"></span>
+          <i data-lucide="arrow-down" aria-hidden="true"></i>
+        </button>
+
+        <div class="intro-scroll" id="intro-scroll" hidden>
+          <span class="intro-scroll__text"></span>
+          <span class="intro-scroll__line" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <p class="intro-signature" id="intro-signature"></p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02 — UNE LETTRE POUR TOI                                      -->
+    <!-- ===================================================================== -->
+    <section id="letter" class="section section--letter" data-section="01" data-title="Une lettre pour toi" aria-labelledby="letter-heading">
+      <div class="container container--narrow">
+        <header class="section-head reveal" data-reveal>
+          <p class="eyebrow" data-bind="letter.eyebrow"></p>
+          <h2 class="section-title" id="letter-heading" data-bind="letter.heading"></h2>
+          <span class="ornament" aria-hidden="true">✦</span>
+        </header>
+
+        <article class="letter-paper" id="letter-paper" aria-label="Lettre personnelle">
+          <span class="letter-paper__annotation letter-paper__annotation--top" data-bind="letter.annotationTop" aria-hidden="true"></span>
+          <span class="letter-paper__annotation letter-paper__annotation--side" data-bind="letter.annotationSide" aria-hidden="true"></span>
+          <div class="letter-paper__inner">
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-signoff" id="letter-signoff"></div>
+          </div>
+          <span class="letter-paper__corner letter-paper__corner--tl" aria-hidden="true"></span>
+          <span class="letter-paper__corner letter-paper__corner--br" aria-hidden="true"></span>
+        </article>
+
+        <aside class="heart-note reveal" data-reveal aria-label="Petit mot du cœur">
+          <span class="heart-note__pin" aria-hidden="true"></span>
+          <p class="heart-note__label" data-bind="letter.heartNote.label"></p>
+          <p class="heart-note__text" data-bind="letter.heartNote.text"></p>
+        </aside>
+
+        <div class="letter-actions reveal" data-reveal>
+          <button class="btn btn--outline" id="reread-letter" type="button">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span data-bind="letter.rereadLabel"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03 — NOTRE PETIT MUSÉE                                        -->
+    <!-- ===================================================================== -->
+    <section id="memories" class="section section--memories" data-section="02" data-title="Notre petit musée" aria-labelledby="memories-heading">
+      <div class="container">
+        <header class="section-head reveal" data-reveal>
+          <p class="eyebrow" data-bind="gallery.eyebrow"></p>
+          <h2 class="section-title" id="memories-heading" data-bind="gallery.heading"></h2>
+          <p class="section-subtitle" data-bind="gallery.subtitle"></p>
+          <span class="ornament" aria-hidden="true">✦</span>
+        </header>
+        <div class="memory-grid" id="memory-grid"></div>
+        <div class="gallery-actions reveal" data-reveal>
+          <a class="btn btn--outline gallery-all-btn" id="gallery-all-btn" href="all-photos.html">
+            <i data-lucide="images" aria-hidden="true"></i>
+            <span data-bind="gallery.allPhotosLabel"></span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 04 — NOTRE PROCHAIN CHAPITRE                                 -->
+    <!-- ===================================================================== -->
+    <section id="wishes" class="section section--wishes" data-section="03" data-title="Notre prochain chapitre" aria-labelledby="wishes-heading">
+      <div class="container">
+        <header class="section-head reveal" data-reveal>
+          <p class="eyebrow" data-bind="wishes.eyebrow"></p>
+          <h2 class="section-title" id="wishes-heading" data-bind="wishes.heading"></h2>
+          <span class="ornament" aria-hidden="true">✦</span>
+        </header>
+        <p class="wishes-quote reveal" data-reveal data-bind="wishes.mainMessage"></p>
+        <div class="wishes-grid" id="wishes-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 05 — FINALE CINÉMATOGRAPHIQUE                                -->
+    <!-- ===================================================================== -->
+    <section id="finale" class="section section--finale" data-section="04" data-title="Ensemble depuis 2026" aria-labelledby="finale-heading">
+      <div class="finale-inner">
+        <p class="eyebrow reveal" data-reveal data-bind="finale.eyebrow"></p>
+        <h2 class="section-title reveal" data-reveal id="finale-heading" data-bind="finale.heading"></h2>
+
+        <div class="finale-year-block reveal" data-reveal>
+          <span class="finale-countdown-label" id="finale-countdown-label"></span>
+          <div class="finale-year" id="finale-year">0</div>
+          <span class="finale-year-caption" id="finale-year-caption"></span>
+          <div class="countdown" id="countdown" aria-live="off"></div>
+        </div>
+
+        <div class="finale-divider" aria-hidden="true"><span>✦</span></div>
+        <p class="finale-message reveal" data-reveal data-bind="finale.message"></p>
+
+        <div class="finale-secret-wrap">
+          <button class="btn btn--gold btn--large" id="finale-reveal-btn" type="button">
+            <span data-bind="finale.button"></span>
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+          </button>
+          <div class="finale-secret" id="finale-secret" hidden aria-live="polite">
+            <div class="finale-secret__content" id="finale-secret-content"></div>
+            <p class="finale-secret__signature" id="finale-secret-signature"></p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 06 — DERNIÈRE QUESTION                                       -->
+    <!-- ===================================================================== -->
+    <section id="last-question" class="section section--last-question" data-section="05" data-title="Une dernière question" aria-labelledby="last-question-heading">
+      <div class="container container--narrow">
+        <header class="section-head reveal" data-reveal>
+          <p class="eyebrow" data-bind="finalQuestion.eyebrow"></p>
+          <span class="ornament" aria-hidden="true">✦</span>
+        </header>
+
+        <h2 class="question-title reveal" data-reveal id="last-question-heading" data-bind="finalQuestion.question"></h2>
+        <p class="question-subtitle reveal" data-reveal data-bind="finalQuestion.subtitle"></p>
+
+        <div class="question-stage" id="question-stage">
+          <button class="btn btn--gold btn--large question-yes" id="question-yes" type="button">
+            <i data-lucide="heart" aria-hidden="true"></i>
+            <span data-bind="finalQuestion.yesLabel"></span>
+          </button>
+          <button class="btn btn--outline question-no" id="question-no" type="button">
+            <span data-bind="finalQuestion.noLabel"></span>
+          </button>
+        </div>
+
+        <p class="question-taunt" id="question-taunt" aria-live="polite"></p>
+
+        <div class="question-answer" id="question-answer" hidden>
+          <p class="question-answer__text" data-bind="finalQuestion.yesMessage"></p>
+          <p class="question-answer__signature" data-bind="finalQuestion.yesSignature"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__note" data-bind="finale.footerNote"></p>
+    <button class="footer-secret" id="footer-secret" type="button" aria-label="Un petit secret caché">
+      <span class="footer-secret__icon" aria-hidden="true">✦</span>
+    </button>
+    <p class="footer-secret__message" id="footer-secret-message" hidden></p>
+  </footer>
+
+  <!-- Lightbox du musée -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox__backdrop" data-close-lightbox></div>
+    <div class="lightbox__dialog">
+      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Fermer">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <div class="lightbox__media">
+        <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Souvenir précédent">
+          <i data-lucide="chevron-left" aria-hidden="true"></i>
+        </button>
+        <img class="lightbox__image" id="lightbox-image" alt="">
+        <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Souvenir suivant">
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="lightbox__caption">
+        <div class="lightbox__meta">
+          <span class="lightbox__counter" id="lightbox-counter"></span>
+          <span class="lightbox__date" id="lightbox-date"></span>
+        </div>
+        <h3 class="lightbox__title" id="lightbox-title"></h3>
+        <p class="lightbox__description" id="lightbox-description"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contrôles flottants -->
+  <div class="floating-controls">
+    <div class="music-player" id="music-player">
+      <button class="music-player__btn" id="music-toggle" type="button" aria-label="Mettre la musique" aria-pressed="false">
+        <i data-lucide="music-2" class="music-player__icon" aria-hidden="true"></i>
+        <span class="music-player__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="music-player__mute" id="music-mute" type="button" aria-label="Couper le son" aria-pressed="false">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+      </button>
+      <span class="music-player__tooltip" id="music-tooltip" role="status"></span>
+    </div>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut">
+      <i data-lucide="arrow-up" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <noscript>
+    <div class="noscript-notice">
+      Cette expérience a besoin de JavaScript pour s’animer et révéler tous ses petits secrets.
+      Merci de l’activer pour découvrir la surprise 🤍
+    </div>
+  </noscript>
+
+  <!-- Contenu éditorial (à modifier) puis modules de l'expérience -->
+  <script src="js/content.js"></script>
+  <script src="js/vendor/lucide.min.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
